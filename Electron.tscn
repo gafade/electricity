@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dektnqkbkw8n1"]
+
+[ext_resource type="Script" uid="uid://cxouks66ypnvi" path="res://electron.gd" id="1_ni6cm"]
+[ext_resource type="Texture2D" uid="uid://lg3jj04tnagn" path="res://Slime0.png" id="2_gh8av"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dgatp"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ni6cm")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+position = Vector2(3.8147e-06, 7.62939e-06)
+scale = Vector2(0.135256, 0.184621)
+texture = ExtResource("2_gh8av")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_dgatp")

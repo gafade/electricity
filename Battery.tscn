@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnc2cpbukp4dp"]
+
+[ext_resource type="Script" uid="uid://dgrhsrcs3y8ud" path="res://battery.gd" id="1_neag5"]
+[ext_resource type="PackedScene" uid="uid://dektnqkbkw8n1" path="res://Electron.tscn" id="2_e0k2i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_281q0"]
+size = Vector2(138, 84)
+
+[sub_resource type="Curve2D" id="Curve2D_neag5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 136, 40, 0, 0, 0, 0, 304, 40, 0, 0, 0, 0, 304, 248, 0, 0, 0, 0, 304, 352, 0, 0, 0, 0, -88, 352, 0, 0, 0, 0, -88, 40, 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 136, 40)
+}
+point_count = 8
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_neag5")
+electron_scene = ExtResource("2_e0k2i")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(69, 44)
+shape = SubResource("RectangleShape2D_281q0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+
+[node name="Path2D" type="Path2D" parent="Area2D"]
+curve = SubResource("Curve2D_neag5")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Area2D/Path2D"]
+position = Vector2(136, 40)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
